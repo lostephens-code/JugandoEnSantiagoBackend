@@ -144,3 +144,7 @@ La regla de cobertura al 80% se aplica a las reglas compartidas de com.ejemplos.
 - H2, cuentas sembradas y secretos predeterminados son solo de desarrollo.
 - La app usa HTTP sin TLS para el emulador local. Para redes reales, termina HTTPS en un proxy y cambia los secretos.
 - La ubicación solo se pide al tocar el botón GPS; Android puede entregar una posición aproximada según el permiso elegido.
+
+## Firma de APK
+
+‎En el Frontend del proyecto, el archivo.jks está en la carpeta "almacen de claves", llamado "almacen"; la key tiene el alias "jugando" y contraseña "duoc1234", nombre y apellido "Autumn Arcos", unidad organizacional "Informática y Telecomunicaciones", organización "Duoc UC", ciudad "Santiago", estado o provincia "Región Metropolitana", y código de país "CL"; el APK quedó en la carpeta "app\release", llamado "app-release.apk"
