@@ -1,0 +1,9 @@
+# Build and dependency caches are generated on each computer.
+.m2/
+**/target/
+
+# Runtime processes, logs and local H2 databases.
+.runtime/
+data/*.mv.db
+data/*.lock.db
+data/*.trace.db

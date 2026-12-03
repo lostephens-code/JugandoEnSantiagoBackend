@@ -82,25 +82,31 @@ OpenAPI JSON: /v3/api-docs en cada microservicio.
 
 ### 1. Requisitos
 
-JDK 21, Maven 3.9.6 o posterior, Android Studio con Android SDK 36, emulador o teléfono e Internet para el clima y los mosaicos.
+JDK 21 o posterior, Maven 3.9.6 o posterior, Android Studio con Android SDK 36, emulador o teléfono e Internet para la primera compilación, el clima y los mosaicos. Se necesita un JDK completo (incluye `javac`), no basta con instalar solo Java Runtime.
 
 ### 2. Compilar y revisar cobertura
 
-Desde C:\JugandoEnSantiagoBack, ejecuta en PowerShell:
+Desde la carpeta raíz del proyecto (por ejemplo, C:\JugandoEnSantiagoBackend), ejecuta en PowerShell:
 
-    $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+    java -version
+    javac -version
+    mvn --version
     mvn -s .\maven-settings.xml clean verify
 
 Verify ejecuta pruebas y valida 80% JaCoCo para Identity, Learning y Exploration. Reportes HTML: identity-service\target\site\jacoco, learning-service\target\site\jacoco y exploration-service\target\site\jacoco.
 
 ### 3. Levantar y detener
 
-Desde C:\JugandoEnSantiagoBack:
+Desde la raíz del proyecto (por ejemplo, C:\JugandoEnSantiagoBackend):
 
-    .\scripts\start-backend.ps1
-    .\scripts\stop-backend.ps1
+    .\start-backend.cmd
+    .\stop-backend.cmd
 
-El script de inicio empaqueta los módulos, levanta Eureka y luego los tres servicios como procesos ocultos, espera sus checks de salud y deja los logs en .runtime\logs. También puedes abrir cuatro terminales y correr un comando en cada una, en este orden:
+El lanzador comprueba un JDK 21 completo (Java y javac) y Maven 3.9.6, empaqueta los módulos, levanta Eureka y luego los tres servicios como procesos ocultos, espera sus checks de salud y deja los logs en .runtime\logs. En Windows busca el JDK en `JAVA_HOME` y en las ubicaciones comunes de instalación; así evita usar por accidente el lanzador `javapath` de Oracle que puede aparecer antes en `PATH`. Si instalaste el JDK en una ruta no estándar, define `JAVA_HOME` con la carpeta del JDK. Maven debe estar instalado y disponible en `PATH`. Las rutas del proyecto se calculan desde la ubicación del lanzador, incluso si la carpeta tiene espacios. Maven usa el repositorio estándar de cada usuario (~/.m2/repository), no una carpeta de otro computador. La primera compilación requiere Internet para descargar dependencias. El archivo .cmd invoca PowerShell para que la directiva local de ejecución de scripts no bloquee el inicio.
+
+Si todos los servicios ya están activos, el lanzador lo detecta y no recompila los JAR que están en uso. Para reiniciar o reconstruir, ejecuta primero stop-backend.cmd. Si un puerto aparece ocupado, identifica el PID con `netstat -ano | findstr :8761` (repite con 8081, 8082 y 8083) y libera ese proceso antes de iniciar; ejecuta `stop-backend.cmd` solo si confirmas que corresponde a este backend. El lanzador también se detiene sin recompilar si Windows impide comprobar los puertos locales.
+
+También puedes abrir cuatro terminales y correr un comando en cada una, en este orden:
 
     mvn -s .\maven-settings.xml -pl eureka-server spring-boot:run
     mvn -s .\maven-settings.xml -pl identity-service spring-boot:run
@@ -119,7 +125,7 @@ Se pueden cambiar con DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD, DEMO_CREATOR_EMAIL 
 
 ### 5. Abrir Android Studio
 
-1. Abre C:\JugandoEnSantiago.
+1. Abre la carpeta del frontend, por ejemplo C:\JugandoEnSantiago.
 2. Ejecuta primero Eureka y los tres microservicios.
 3. Espera el mensaje Backend listo. Si algún servicio falta, la pantalla de error bloquea el acceso; usa Reintentar conexión después de levantarlo.
 4. En el emulador Android, 10.0.2.2 apunta al PC.
