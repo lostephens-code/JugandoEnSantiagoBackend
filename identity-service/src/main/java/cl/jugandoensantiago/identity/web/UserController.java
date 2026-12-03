@@ -7,6 +7,7 @@ import cl.jugandoensantiago.shared.errors.ApiException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,7 +27,7 @@ public class UserController {
 
     @GetMapping("/me")
     @Operation(summary = "Consultar el perfil asociado al token")
-    public UserSummary me(Jwt jwt) {
+    public UserSummary me(@AuthenticationPrincipal Jwt jwt) {
         return toSummary(find(jwt.getSubject()));
     }
 

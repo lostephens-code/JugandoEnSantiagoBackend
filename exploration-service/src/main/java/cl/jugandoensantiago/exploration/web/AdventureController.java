@@ -11,6 +11,7 @@ import cl.jugandoensantiago.exploration.service.AdventureService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
@@ -51,13 +52,13 @@ public class AdventureController {
 
     @GetMapping("/progress/me")
     @Operation(summary = "Consultar puntaje y progreso del jugador autenticado")
-    public ProgressDto progress(Jwt jwt) {
+    public ProgressDto progress(@AuthenticationPrincipal Jwt jwt) {
         return adventures.progress(Long.parseLong(jwt.getSubject()));
     }
 
     @GetMapping("/history/me")
     @Operation(summary = "Consultar historial ordenado del jugador autenticado")
-    public List<GameEventDto> history(Jwt jwt) {
+    public List<GameEventDto> history(@AuthenticationPrincipal Jwt jwt) {
         return adventures.history(Long.parseLong(jwt.getSubject()));
     }
 }

@@ -10,6 +10,7 @@ import cl.jugandoensantiago.learning.service.LearningService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +34,7 @@ public class LearningController {
 
     @GetMapping("/assignments/me")
     @Operation(summary = "Consultar los temas del estudiante autenticado")
-    public List<AssignmentDto> myAssignments(Jwt jwt) {
+    public List<AssignmentDto> myAssignments(@AuthenticationPrincipal Jwt jwt) {
         return learning.assignmentsFor(Long.parseLong(jwt.getSubject()));
     }
 
@@ -51,13 +52,15 @@ public class LearningController {
     @Operation(summary = "Consultar cápsulas disponibles para el estudiante")
     public List<CapsuleDto> capsules(
             @RequestParam(required = false) String locationId,
-            Jwt jwt) {
+            @AuthenticationPrincipal Jwt jwt) {
         return learning.listCapsules(Long.parseLong(jwt.getSubject()), locationId);
     }
 
     @GetMapping("/capsules/location/{locationId}")
     @Operation(summary = "Consulta interna usada por Exploración al resolver un QR")
-    public List<CapsuleDto> capsulesForLocation(@PathVariable String locationId, Jwt jwt) {
+    public List<CapsuleDto> capsulesForLocation(
+            @PathVariable String locationId,
+            @AuthenticationPrincipal Jwt jwt) {
         return learning.listCapsules(Long.parseLong(jwt.getSubject()), locationId);
     }
 
