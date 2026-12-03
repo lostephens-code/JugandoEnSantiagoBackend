@@ -128,10 +128,11 @@ Se pueden cambiar con DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD, DEMO_CREATOR_EMAIL 
 1. Abre la carpeta del frontend, por ejemplo C:\JugandoEnSantiago.
 2. Ejecuta primero Eureka y los tres microservicios.
 3. Espera el mensaje Backend listo. Si algún servicio falta, la pantalla de error bloquea el acceso; usa Reintentar conexión después de levantarlo.
-4. En el emulador Android, 10.0.2.2 apunta al PC.
-5. En un teléfono físico configura backendHost=<IP-LAN-del-PC> en Gradle o compila con -PbackendHost=<IP-LAN-del-PC>.
-6. Autoriza cámara y ubicación cuando Android las solicite.
-7. En un emulador sin cámara QR, usa el campo manual con los códigos de GET /api/locations.
+4. En el emulador Android, `10.0.2.2` apunta al PC. Ese host no sirve en un teléfono físico.
+5. Para un teléfono físico, conecta el teléfono y el PC del backend a la misma Wi-Fi. En el PC ejecuta `ipconfig` y copia la IPv4 del adaptador Wi-Fi conectado (no uses `127.0.0.1`). En el `local.properties` del frontend conserva `sdk.dir` y agrega `backendHost=<IPv4-del-PC>`, por ejemplo `backendHost=192.168.1.25`. Este archivo es local y está excluido de Git.
+6. Sincroniza Gradle y vuelve a instalar/ejecutar la app desde Android Studio. También puedes compilar con `-PbackendHost=<IPv4-del-PC>`; esa opción tiene prioridad sobre `local.properties`. Un APK compilado antes conserva la dirección antigua y debe reinstalarse.
+7. Desde el navegador del teléfono abre `http://<IPv4-del-PC>:8081/api/health`. Debe responder JSON con `"status":"UP"`. Si no responde, revisa que Windows permita tráfico TCP entrante por los puertos 8761, 8081, 8082 y 8083 en la red privada. En PowerShell como administrador puedes crear una regla de desarrollo con: `New-NetFirewallRule -DisplayName "Aprendo IA Backend LAN" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8761,8081,8082,8083 -Profile Private`. No abras estos puertos en redes públicas.
+8. Autoriza cámara y ubicación cuando Android las solicite. En un emulador sin cámara QR, usa el campo manual con los códigos de `GET /api/locations`.
 
 ### 6. Pruebas Android
 
