@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "941c6e16-1fc6-4a4c-83f2-d8c027b48239",
+    "name": "Aprendo IA Jugando - backend local",
+    "description": "Flujo de salud, registro, identidad, temas, cápsulas, ubicaciones, escaneo, premios, progreso y clima externo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseEureka", "value": "http://localhost:8761" },
+    { "key": "baseIdentity", "value": "http://localhost:8081" },
+    { "key": "baseLearning", "value": "http://localhost:8082" },
+    { "key": "baseExploration", "value": "http://localhost:8083" },
+    { "key": "weatherBase", "value": "https://api.open-meteo.com" },
+    { "key": "token", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "studentEmail", "value": "" },
+    { "key": "studentPassword", "value": "Student1234!" },
+    { "key": "studentId", "value": "" },
+    { "key": "firstTopicId", "value": "" },
+    { "key": "secondTopicId", "value": "" },
+    { "key": "locationId", "value": "" },
+    { "key": "qrCode", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1 · Salud",
+      "item": [
+        { "name": "Eureka health", "request": { "method": "GET", "url": "{{baseEureka}}/actuator/health" } },
+        { "name": "Identity health", "request": { "method": "GET", "url": "{{baseIdentity}}/api/health" } },
+        { "name": "Learning health", "request": { "method": "GET", "url": "{{baseLearning}}/api/health" } },
+        { "name": "Exploration health", "request": { "method": "GET", "url": "{{baseExploration}}/api/health" } }
+      ]
+    },
+    {
+      "name": "2 · Identidad y autenticación",
+      "item": [
+        {
+          "name": "Registrar estudiante de prueba",
+          "event": [
+            { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('studentEmail', 'student+' + Date.now() + '@postman.test');"] } },
+            { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('estudiante creado', function () { pm.response.to.have.status(201); });", "const auth = pm.response.json();", "pm.collectionVariables.set('studentToken', auth.accessToken);", "pm.collectionVariables.set('token', auth.accessToken);", "pm.collectionVariables.set('studentId', auth.user.id);"] } }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Estudiante Postman\",\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"{{studentPassword}}\",\n  \"phone\": \"+56911112222\",\n  \"address\": \"Santiago\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseIdentity}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Iniciar sesión ADMIN",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('sesión iniciada', function () { pm.response.to.have.status(200); });", "const auth = pm.response.json();", "pm.collectionVariables.set('adminToken', auth.accessToken);", "pm.collectionVariables.set('token', auth.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"admin@jugandoensantiago.cl\",\n  \"password\": \"Admin1234!\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseIdentity}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Iniciar sesión estudiante",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const auth = pm.response.json();", "pm.collectionVariables.set('studentToken', auth.accessToken);", "pm.collectionVariables.set('token', auth.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"identifier\": \"{{studentEmail}}\",\n  \"password\": \"{{studentPassword}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseIdentity}}/api/auth/login"
+          }
+        },
+        { "name": "Mi perfil", "request": { "method": "GET", "url": "{{baseIdentity}}/api/users/me" } }
+      ]
+    },
+    {
+      "name": "3 · Temas y cápsulas (ADMIN)",
+      "item": [
+        {
+          "name": "Listar temas y guardar dos IDs",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const topics = pm.response.json();", "pm.collectionVariables.set('firstTopicId', topics[0].id);", "pm.collectionVariables.set('secondTopicId', topics[1].id);"] } }],
+          "request": { "method": "GET", "url": "{{baseLearning}}/api/learning/topics" }
+        },
+        {
+          "name": "Asignar dos temas al estudiante",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"firstTopicId\": \"{{firstTopicId}}\",\n  \"secondTopicId\": \"{{secondTopicId}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseLearning}}/api/learning/assignments/{{studentId}}"
+          }
+        },
+        {
+          "name": "Crear ubicación QR",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const location = pm.response.json();", "pm.collectionVariables.set('locationId', location.id);", "pm.collectionVariables.set('qrCode', location.codigoQr);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"id\": \"postman-{{$guid}}\",\n  \"codigoQr\": \"SCL-{{$guid}}\",\n  \"nombre\": \"Punto Postman\",\n  \"barrio\": \"Centro Histórico\",\n  \"descripcion\": \"Punto temporal para probar el flujo desde Postman.\",\n  \"categoria\": \"Cultura\",\n  \"latitud\": -33.4372,\n  \"longitud\": -70.6506,\n  \"turistico\": true,\n  \"videoTitulo\": \"Aprende IA\",\n  \"videoUrl\": \"https://www.youtube.com/results?search_query=inteligencia+artificial\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseExploration}}/api/locations"
+          }
+        },
+        {
+          "name": "Publicar cápsula",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"locationId\": \"{{locationId}}\",\n  \"topicId\": \"{{firstTopicId}}\",\n  \"title\": \"Introducción a la IA\",\n  \"author\": \"Equipo Triskeledu\",\n  \"description\": \"Cápsula de prueba para el recorrido.\",\n  \"videoUrl\": \"https://www.youtube.com/results?search_query=inteligencia+artificial\",\n  \"publicAllowed\": true,\n  \"standardIntro\": true\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseLearning}}/api/learning/capsules"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · Explorar (estudiante)",
+      "item": [
+        { "name": "Listar puntos QR", "request": { "method": "GET", "url": "{{baseExploration}}/api/locations" } },
+        {
+          "name": "Escanear QR",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"qrCode\": \"{{qrCode}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseExploration}}/api/adventures/scans"
+          }
+        },
+        {
+          "name": "Registrar selfie",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"locationId\": \"{{locationId}}\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseExploration}}/api/adventures/selfies"
+          }
+        },
+        { "name": "Registrar video visto", "request": { "method": "POST", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "url": "{{baseExploration}}/api/adventures/videos/{{locationId}}" } },
+        { "name": "Mi progreso", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "url": "{{baseExploration}}/api/adventures/progress/me" } },
+        { "name": "Mi historial", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "url": "{{baseExploration}}/api/adventures/history/me" } },
+        { "name": "Cápsulas de un lugar", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{studentToken}}", "type": "string" }] }, "url": "{{baseLearning}}/api/learning/capsules?locationId={{locationId}}" } }
+      ]
+    },
+    {
+      "name": "5 · API externa (Open-Meteo)",
+      "item": [
+        {
+          "name": "Clima actual de Santiago",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{weatherBase}}/v1/forecast?latitude=-33.4489&longitude=-70.6693&current=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cweather_code&timezone=America%2FSantiago",
+              "host": ["{{weatherBase}}"],
+              "path": ["v1", "forecast"],
+              "query": [
+                { "key": "latitude", "value": "-33.4489" },
+                { "key": "longitude", "value": "-70.6693" },
+                { "key": "current", "value": "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code" },
+                { "key": "timezone", "value": "America/Santiago" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

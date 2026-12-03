@@ -1,0 +1,5 @@
+cl\jugandoensantiago\shared\errors\ApiException.class
+cl\jugandoensantiago\shared\errors\ApiError.class
+cl\jugandoensantiago\shared\errors\GlobalExceptionHandler.class
+cl\jugandoensantiago\shared\security\ApiSecurityConfiguration.class
+cl\jugandoensantiago\shared\security\JwtSupportConfiguration.class

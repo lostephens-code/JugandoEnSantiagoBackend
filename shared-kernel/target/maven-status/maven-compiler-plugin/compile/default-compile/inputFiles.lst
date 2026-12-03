@@ -1,0 +1,5 @@
+C:\JugandoEnSantiagoBack\shared-kernel\src\main\java\cl\jugandoensantiago\shared\errors\ApiError.java
+C:\JugandoEnSantiagoBack\shared-kernel\src\main\java\cl\jugandoensantiago\shared\errors\ApiException.java
+C:\JugandoEnSantiagoBack\shared-kernel\src\main\java\cl\jugandoensantiago\shared\errors\GlobalExceptionHandler.java
+C:\JugandoEnSantiagoBack\shared-kernel\src\main\java\cl\jugandoensantiago\shared\security\ApiSecurityConfiguration.java
+C:\JugandoEnSantiagoBack\shared-kernel\src\main\java\cl\jugandoensantiago\shared\security\JwtSupportConfiguration.java

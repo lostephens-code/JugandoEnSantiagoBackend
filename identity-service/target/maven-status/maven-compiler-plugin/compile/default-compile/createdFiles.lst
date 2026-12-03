@@ -1,0 +1,13 @@
+cl\jugandoensantiago\identity\service\PasswordConfiguration.class
+cl\jugandoensantiago\identity\web\HealthController.class
+cl\jugandoensantiago\identity\IdentityServiceApplication.class
+cl\jugandoensantiago\identity\service\AuthService.class
+cl\jugandoensantiago\identity\dto\AuthResponse.class
+cl\jugandoensantiago\identity\dto\UserSummary.class
+cl\jugandoensantiago\identity\web\UserController.class
+cl\jugandoensantiago\identity\domain\AccountRepository.class
+cl\jugandoensantiago\identity\dto\LoginRequest.class
+cl\jugandoensantiago\identity\dto\RegisterRequest.class
+cl\jugandoensantiago\identity\web\AuthController.class
+cl\jugandoensantiago\identity\config\DemoAccounts.class
+cl\jugandoensantiago\identity\domain\Account.class

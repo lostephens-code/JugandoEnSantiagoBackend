@@ -1,0 +1,146 @@
+# Aprendo IA Jugando en Santiago
+
+**Nombre del proyecto:** Aprendo IA Jugando en Santiago  
+**Integrantes:** Lorenzo Stephens y Autumn Arcos
+
+## Funcionalidades
+
+- Registro e inicio de sesión de estudiantes y staff con contraseñas BCrypt y JWT.
+- Descubrimiento de servicios por Eureka.
+- Administración de ubicaciones georreferenciadas y códigos QR.
+- Asignación de dos temas de IA por estudiante y publicación de cápsulas.
+- Registro idempotente de escaneos, videos y selfies, con premios, progreso e historial.
+- Swagger/OpenAPI, validación de solicitudes y manejo uniforme de errores.
+- Pruebas unitarias con cobertura JaCoCo mínima de 80% por microservicio.
+- La app Android exige Eureka y los tres servicios antes de mostrar sus pantallas.
+- No hay modo local: si falta Eureka o cualquiera de los microservicios, Android muestra un error bloqueante y no permite entrar al juego.
+- Mapa de OpenStreetMap con marcadores QR y ubicación GPS.
+- Clima de Santiago desde Open-Meteo, consultado por Retrofit aparte de SQLite y las APIs propias.
+
+## Microservicios y puertos
+
+| Componente | Puerto | Responsabilidad |
+| --- | ---: | --- |
+| Eureka Server | 8761 | Registro y descubrimiento |
+| Identity Service | 8081 | Cuentas, autenticación y perfiles |
+| Learning Service | 8082 | Temas, asignaciones y cápsulas |
+| Exploration Service | 8083 | Lugares QR, visitas, premios y progreso |
+| Shared Kernel | — | JWT, errores y respuestas compartidas |
+
+Cada servicio de dominio usa su propia base H2 bajo data/. Exploration llama a Identity y Learning mediante OpenFeign y Eureka.
+
+## Endpoints utilizados
+
+### Eureka
+- GET /actuator/health
+
+### Identity Service (http://localhost:8081)
+- GET /api/health
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/users/me
+- GET /api/users/{id} (staff autorizado)
+
+### Learning Service (http://localhost:8082)
+- GET /api/health
+- GET /api/learning/topics
+- GET /api/learning/assignments/me
+- PUT /api/learning/assignments/{studentId} (ADMIN o CONTENT_CREATOR)
+- GET /api/learning/capsules?locationId={id}
+- GET /api/learning/capsules/location/{locationId} (consulta interna)
+- POST /api/learning/capsules (ADMIN o CONTENT_CREATOR)
+
+### Exploration Service (http://localhost:8083)
+- GET /api/health
+- GET /api/locations
+- POST /api/locations (ADMIN)
+- POST /api/adventures/scans
+- POST /api/adventures/selfies
+- POST /api/adventures/videos/{locationId}
+- GET /api/adventures/progress/me
+- GET /api/adventures/history/me
+
+### API externa
+
+La app consume por un cliente Retrofit independiente:
+- GET https://api.open-meteo.com/v1/forecast
+- Parámetros: latitude=-33.4489, longitude=-70.6693, current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code y timezone=America/Santiago.
+- No requiere API key para este uso. La respuesta solo alimenta la tarjeta del clima: no se guarda en Room ni se manda a los microservicios.
+
+Leaflet dibuja el mapa usando mosaicos de OpenStreetMap; su atribución queda visible en el mapa.
+
+### Swagger
+
+- Eureka: http://localhost:8761/swagger-ui.html (HTTP Basic).
+- Identity: http://localhost:8081/swagger-ui.html
+- Learning: http://localhost:8082/swagger-ui.html
+- Exploration: http://localhost:8083/swagger-ui.html
+
+OpenAPI JSON: /v3/api-docs en cada microservicio.
+
+## Pasos para ejecutar
+
+### 1. Requisitos
+
+JDK 21, Maven 3.9.6 o posterior, Android Studio con Android SDK 36, emulador o teléfono e Internet para el clima y los mosaicos.
+
+### 2. Compilar y revisar cobertura
+
+Desde C:\JugandoEnSantiagoBack, ejecuta en PowerShell:
+
+    $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+    mvn -s .\maven-settings.xml clean verify
+
+Verify ejecuta pruebas y valida 80% JaCoCo para Identity, Learning y Exploration. Reportes HTML: identity-service\target\site\jacoco, learning-service\target\site\jacoco y exploration-service\target\site\jacoco.
+
+### 3. Levantar y detener
+
+Desde C:\JugandoEnSantiagoBack:
+
+    .\scripts\start-backend.ps1
+    .\scripts\stop-backend.ps1
+
+El script de inicio empaqueta los módulos, levanta Eureka y luego los tres servicios como procesos ocultos, espera sus checks de salud y deja los logs en .runtime\logs. También puedes abrir cuatro terminales y correr un comando en cada una, en este orden:
+
+    mvn -s .\maven-settings.xml -pl eureka-server spring-boot:run
+    mvn -s .\maven-settings.xml -pl identity-service spring-boot:run
+    mvn -s .\maven-settings.xml -pl learning-service spring-boot:run
+    mvn -s .\maven-settings.xml -pl exploration-service spring-boot:run
+
+### 4. Probar con Postman
+
+Importa postman\AprendoIAJugando.postman_collection.json. Para editar URLs, importa también postman\AprendoIAJugando.local.postman_environment.json. Ejecuta en orden: registra estudiante, inicia sesión staff, carga temas y ubicación, asigna temas, publica cápsula y prueba escaneo, selfie, video, progreso e historial.
+
+Cuentas de desarrollo:
+- ADMIN: admin@jugandoensantiago.cl / Admin1234!
+- CONTENT_CREATOR: gencont@jugandoensantiago.cl / GenCont123!
+
+Se pueden cambiar con DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD, DEMO_CREATOR_EMAIL y DEMO_CREATOR_PASSWORD. Desactiva las cuentas en producción con DEMO_USERS_ENABLED=false. Cambia APP_JWT_SECRET por un secreto aleatorio de al menos 32 bytes.
+
+### 5. Abrir Android Studio
+
+1. Abre C:\JugandoEnSantiago.
+2. Ejecuta primero Eureka y los tres microservicios.
+3. Espera el mensaje Backend listo. Si algún servicio falta, la pantalla de error bloquea el acceso; usa Reintentar conexión después de levantarlo.
+4. En el emulador Android, 10.0.2.2 apunta al PC.
+5. En un teléfono físico configura backendHost=<IP-LAN-del-PC> en Gradle o compila con -PbackendHost=<IP-LAN-del-PC>.
+6. Autoriza cámara y ubicación cuando Android las solicite.
+7. En un emulador sin cámara QR, usa el campo manual con los códigos de GET /api/locations.
+
+### 6. Pruebas Android
+
+Desde C:\JugandoEnSantiago:
+
+    .\gradlew.bat testDebugUnitTest jacocoDebugCoverageVerification
+
+La regla de cobertura al 80% se aplica a las reglas compartidas de com.ejemplos.bars.domain. La prueba instrumental genera un QR y lo decodifica con ML Kit, el mismo decoder de CameraX:
+
+    .\gradlew.bat connectedDebugAndroidTest
+
+## Seguridad y límites de desarrollo
+
+- Las APIs requieren Bearer JWT, excepto registro, inicio, salud y documentación.
+- Identity usa BCrypt; Eureka protege consola y registro con HTTP Basic.
+- H2, cuentas sembradas y secretos predeterminados son solo de desarrollo.
+- La app usa HTTP sin TLS para el emulador local. Para redes reales, termina HTTPS en un proxy y cambia los secretos.
+- La ubicación solo se pide al tocar el botón GPS; Android puede entregar una posición aproximada según el permiso elegido.

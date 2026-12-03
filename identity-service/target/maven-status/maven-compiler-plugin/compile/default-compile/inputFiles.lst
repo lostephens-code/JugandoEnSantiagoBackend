@@ -1,0 +1,13 @@
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\config\DemoAccounts.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\domain\Account.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\domain\AccountRepository.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\dto\AuthResponse.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\dto\LoginRequest.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\dto\RegisterRequest.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\dto\UserSummary.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\IdentityServiceApplication.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\service\AuthService.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\service\PasswordConfiguration.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\web\AuthController.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\web\HealthController.java
+C:\JugandoEnSantiagoBack\identity-service\src\main\java\cl\jugandoensantiago\identity\web\UserController.java
