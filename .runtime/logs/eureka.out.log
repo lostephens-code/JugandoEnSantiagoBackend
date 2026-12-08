@@ -8,76 +8,51 @@
 
  :: Spring Boot ::                (v4.2.0)
 
-2026-12-03T15:12:52.445-03:00  INFO 1932 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : Starting EurekaServerApplication v1.0.0 using Java 24.0.2 with PID 1932 (C:\JugandoEnSantiagoBackend\eureka-server\target\eureka-server-1.0.0.jar started by darco in C:\JugandoEnSantiagoBackend)
-2026-12-03T15:12:52.453-03:00  INFO 1932 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : No active profile set, falling back to 1 default profile: "default"
-2026-12-03T15:12:54.218-03:00  INFO 1932 --- [discovery-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4aa68b8c-16cf-30b9-b1a2-4776b808dd9b
-2026-12-03T15:12:54.713-03:00  INFO 1932 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8761 (http)
-2026-12-03T15:12:54.734-03:00  INFO 1932 --- [discovery-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-03T15:12:54.735-03:00  INFO 1932 --- [discovery-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-12-03T15:12:54.811-03:00  INFO 1932 --- [discovery-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2264 ms
-2026-12-03T15:12:56.176-03:00  INFO 1932 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
-2026-12-03T15:12:56.177-03:00  INFO 1932 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
-2026-12-03T15:12:56.587-03:00  INFO 1932 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
-2026-12-03T15:12:56.589-03:00  INFO 1932 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
-2026-12-03T15:12:57.048-03:00  INFO 1932 --- [discovery-server] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
-2026-12-03T15:12:57.322-03:00  INFO 1932 --- [discovery-server] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-2026-12-03T15:12:58.724-03:00  INFO 1932 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-2026-12-03T15:13:00.082-03:00  INFO 1932 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-2026-12-03T15:13:00.155-03:00  WARN 1932 --- [discovery-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
-2026-12-03T15:13:00.188-03:00  INFO 1932 --- [discovery-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
-2026-12-03T15:13:00.208-03:00  INFO 1932 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
-2026-12-03T15:13:00.209-03:00  INFO 1932 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
-2026-12-03T15:13:00.212-03:00  INFO 1932 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796321580211 with initial instances count: 0
-2026-12-03T15:13:00.252-03:00  INFO 1932 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
-2026-12-03T15:13:00.255-03:00  WARN 1932 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
-2026-12-03T15:13:00.264-03:00  INFO 1932 --- [discovery-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
-2026-12-03T15:13:00.265-03:00  INFO 1932 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
-2026-12-03T15:13:00.283-03:00  INFO 1932 --- [discovery-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
-2026-12-03T15:13:00.362-03:00  INFO 1932 --- [discovery-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DISCOVERY-SERVER with eureka with status UP
-2026-12-03T15:13:00.379-03:00  INFO 1932 --- [discovery-server] [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
-2026-12-03T15:13:00.380-03:00  INFO 1932 --- [discovery-server] [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
-2026-12-03T15:13:00.381-03:00  INFO 1932 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
-2026-12-03T15:13:00.381-03:00  INFO 1932 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
-2026-12-03T15:13:00.382-03:00  INFO 1932 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
-2026-12-03T15:13:00.385-03:00  INFO 1932 --- [discovery-server] [      Thread-10] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
-2026-12-03T15:13:00.407-03:00  INFO 1932 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8761 (http) with context path '/'
-2026-12-03T15:13:00.408-03:00  INFO 1932 --- [discovery-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
-2026-12-03T15:13:01.418-03:00  INFO 1932 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-2026-12-03T15:13:01.505-03:00  INFO 1932 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : Started EurekaServerApplication in 10.767 seconds (process running for 11.572)
-2026-12-03T15:13:01.930-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-03T15:13:01.932-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-12-03T15:13:01.934-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2026-12-03T15:13:20.643-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance IDENTITY-SERVICE/identity-service:8081 with status UP (replication=false)
-2026-12-03T15:13:40.086-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-5] c.n.e.registry.AbstractInstanceRegistry  : Registered instance LEARNING-SERVICE/learning-service:8082 with status UP (replication=false)
-2026-12-03T15:13:59.533-03:00  INFO 1932 --- [discovery-server] [0.0-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EXPLORATION-SERVICE/exploration-service:8083 with status UP (replication=false)
-2026-12-03T15:14:00.383-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:15:00.384-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:16:00.385-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
-2026-12-03T15:17:00.385-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:18:00.385-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:19:00.386-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:20:00.387-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
-2026-12-03T15:21:00.387-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:22:00.387-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:23:00.257-03:00  WARN 1932 --- [discovery-server] [eerNodesUpdater] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
-2026-12-03T15:23:00.387-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:24:00.388-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:25:00.389-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
-2026-12-03T15:26:00.390-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:27:00.390-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:28:00.265-03:00  INFO 1932 --- [discovery-server] [hresholdUpdater] c.n.e.r.PeerAwareInstanceRegistryImpl    : Current renewal threshold is : 6
-2026-12-03T15:28:00.390-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:29:00.390-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:30:00.391-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:31:00.392-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:32:00.392-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:33:00.265-03:00  WARN 1932 --- [discovery-server] [eerNodesUpdater] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
-2026-12-03T15:33:00.392-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:34:00.393-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
-2026-12-03T15:35:00.393-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:36:00.393-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:37:11.293-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 10899ms
-2026-12-03T15:38:11.294-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
-2026-12-03T15:39:11.295-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:40:11.295-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
-2026-12-03T15:41:11.295-03:00  INFO 1932 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:05:46.782-03:00  INFO 35528 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : Starting EurekaServerApplication v1.0.0 using Java 21.0.10 with PID 35528 (C:\JugandoEnSantiagoBackend\eureka-server\target\eureka-server-1.0.0.jar started by loren in C:\JugandoEnSantiagoBackend)
+2026-12-03T17:05:46.787-03:00  INFO 35528 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T17:05:47.807-03:00  INFO 35528 --- [discovery-server] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=4aa68b8c-16cf-30b9-b1a2-4776b808dd9b
+2026-12-03T17:05:48.132-03:00  INFO 35528 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8761 (http)
+2026-12-03T17:05:48.154-03:00  INFO 35528 --- [discovery-server] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T17:05:48.154-03:00  INFO 35528 --- [discovery-server] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03T17:05:48.202-03:00  INFO 35528 --- [discovery-server] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1368 ms
+2026-12-03T17:05:48.922-03:00  INFO 35528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON encoding codec LegacyJacksonJson
+2026-12-03T17:05:48.922-03:00  INFO 35528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using JSON decoding codec LegacyJacksonJson
+2026-12-03T17:05:49.117-03:00  INFO 35528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML encoding codec XStreamXml
+2026-12-03T17:05:49.117-03:00  INFO 35528 --- [discovery-server] [           main] c.n.d.provider.DiscoveryJerseyProvider   : Using XML decoding codec XStreamXml
+2026-12-03T17:05:49.354-03:00  INFO 35528 --- [discovery-server] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-03T17:05:49.528-03:00  INFO 35528 --- [discovery-server] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-03T17:05:50.787-03:00  INFO 35528 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-12-03T17:05:52.072-03:00  INFO 35528 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-12-03T17:05:52.120-03:00  WARN 35528 --- [discovery-server] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-03T17:05:52.141-03:00  INFO 35528 --- [discovery-server] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-03T17:05:52.156-03:00  INFO 35528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-03T17:05:52.156-03:00  INFO 35528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-12-03T17:05:52.158-03:00  INFO 35528 --- [discovery-server] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796328352157 with initial instances count: 0
+2026-12-03T17:05:52.189-03:00  INFO 35528 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-12-03T17:05:52.190-03:00  WARN 35528 --- [discovery-server] [           main] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
+2026-12-03T17:05:52.198-03:00  INFO 35528 --- [discovery-server] [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-12-03T17:05:52.201-03:00  INFO 35528 --- [discovery-server] [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-12-03T17:05:52.211-03:00  INFO 35528 --- [discovery-server] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T17:05:52.263-03:00  INFO 35528 --- [discovery-server] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DISCOVERY-SERVER with eureka with status UP
+2026-12-03T17:05:52.276-03:00  INFO 35528 --- [discovery-server] [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-12-03T17:05:52.277-03:00  INFO 35528 --- [discovery-server] [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-12-03T17:05:52.277-03:00  INFO 35528 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-12-03T17:05:52.278-03:00  INFO 35528 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-12-03T17:05:52.278-03:00  INFO 35528 --- [discovery-server] [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-12-03T17:05:52.281-03:00  INFO 35528 --- [discovery-server] [      Thread-10] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-12-03T17:05:52.301-03:00  INFO 35528 --- [discovery-server] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8761 (http) with context path '/'
+2026-12-03T17:05:52.302-03:00  INFO 35528 --- [discovery-server] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8761
+2026-12-03T17:05:52.434-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T17:05:52.435-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T17:05:52.436-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-03T17:05:53.309-03:00  INFO 35528 --- [discovery-server] [           main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+2026-12-03T17:05:53.329-03:00  INFO 35528 --- [discovery-server] [           main] c.j.eureka.EurekaServerApplication       : Started EurekaServerApplication in 7.912 seconds (process running for 8.432)
+2026-12-03T17:06:08.805-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance IDENTITY-SERVICE/identity-service:8081 with status UP (replication=false)
+2026-12-03T17:06:23.680-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-8] c.n.e.registry.AbstractInstanceRegistry  : Registered instance LEARNING-SERVICE/learning-service:8082 with status UP (replication=false)
+2026-12-03T17:06:40.815-03:00  INFO 35528 --- [discovery-server] [0.0-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance EXPLORATION-SERVICE/exploration-service:8083 with status UP (replication=false)
+2026-12-03T17:06:52.279-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:07:52.280-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:08:52.280-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:09:52.281-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:10:52.281-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+2026-12-03T17:11:52.282-03:00  INFO 35528 --- [discovery-server] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms

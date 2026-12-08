@@ -10,8 +10,8 @@ import cl.jugandoensantiago.learning.service.LearningService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
@@ -58,7 +58,9 @@ public class LearningController {
 
     @GetMapping("/capsules/location/{locationId}")
     @Operation(summary = "Consulta interna usada por Exploración al resolver un QR")
-    public List<CapsuleDto> capsulesForLocation(@PathVariable String locationId, @AuthenticationPrincipal Jwt jwt) {
+    public List<CapsuleDto> capsulesForLocation(
+            @PathVariable String locationId,
+            @AuthenticationPrincipal Jwt jwt) {
         return learning.listCapsules(Long.parseLong(jwt.getSubject()), locationId);
     }
 
