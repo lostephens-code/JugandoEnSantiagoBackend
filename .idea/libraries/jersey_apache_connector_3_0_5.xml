@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jersey-apache-connector-3.0.5">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/glassfish/jersey/connectors/jersey-apache-connector/3.0.5/jersey-apache-connector-3.0.5.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

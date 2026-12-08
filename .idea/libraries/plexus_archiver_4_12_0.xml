@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="plexus-archiver-4.12.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/codehaus/plexus/plexus-archiver/4.12.0/plexus-archiver-4.12.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

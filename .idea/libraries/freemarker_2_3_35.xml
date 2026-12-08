@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="freemarker-2.3.35">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/freemarker/freemarker/2.3.35/freemarker-2.3.35.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

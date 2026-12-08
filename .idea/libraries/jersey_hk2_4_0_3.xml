@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jersey-hk2-4.0.3">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/glassfish/jersey/inject/jersey-hk2/4.0.3/jersey-hk2-4.0.3.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

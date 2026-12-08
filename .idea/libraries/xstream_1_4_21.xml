@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="xstream-1.4.21">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/com/thoughtworks/xstream/xstream/1.4.21/xstream-1.4.21.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

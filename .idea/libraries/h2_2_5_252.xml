@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="h2-2.5.252">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/com/h2database/h2/2.5.252/h2-2.5.252.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

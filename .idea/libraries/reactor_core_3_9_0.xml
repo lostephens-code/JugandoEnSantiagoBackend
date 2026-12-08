@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="reactor-core-3.9.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/io/projectreactor/reactor-core/3.9.0/reactor-core-3.9.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

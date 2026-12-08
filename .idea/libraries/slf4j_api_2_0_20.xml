@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="slf4j-api-2.0.20">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

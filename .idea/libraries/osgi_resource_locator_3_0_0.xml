@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="osgi-resource-locator-3.0.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/glassfish/hk2/osgi-resource-locator/3.0.0/osgi-resource-locator-3.0.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

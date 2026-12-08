@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="hibernate-core-7.4.15.Final">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/hibernate/orm/hibernate-core/7.4.15.Final/hibernate-core-7.4.15.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

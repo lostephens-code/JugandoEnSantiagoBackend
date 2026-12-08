@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="plexus-io-3.6.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/codehaus/plexus/plexus-io/3.6.0/plexus-io-3.6.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

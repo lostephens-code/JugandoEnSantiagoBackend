@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="hibernate-validator-9.1.6.Final">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/hibernate/validator/hibernate-validator/9.1.6.Final/hibernate-validator-9.1.6.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

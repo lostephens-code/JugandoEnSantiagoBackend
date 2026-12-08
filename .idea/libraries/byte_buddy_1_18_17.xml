@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="byte-buddy-1.18.17">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

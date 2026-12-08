@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="maven-filtering-3.5.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/apache/maven/shared/maven-filtering/3.5.0/maven-filtering-3.5.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

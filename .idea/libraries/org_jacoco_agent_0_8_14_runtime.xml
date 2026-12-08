@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="org.jacoco.agent-0.8.14-runtime">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

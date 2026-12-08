@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="xz-1.12">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/tukaani/xz/1.12/xz-1.12.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

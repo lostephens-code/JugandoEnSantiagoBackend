@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="hibernate-models-1.1.2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/hibernate/models/hibernate-models/1.1.2/hibernate-models-1.1.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

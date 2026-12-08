@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jettison-1.5.4">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/codehaus/jettison/jettison/1.5.4/jettison-1.5.4.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

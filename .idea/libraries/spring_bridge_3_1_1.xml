@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-bridge-3.1.1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/glassfish/hk2/spring-bridge/3.1.1/spring-bridge-3.1.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-boot-security-4.2.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/springframework/boot/spring-boot-security/4.2.0/spring-boot-security-4.2.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

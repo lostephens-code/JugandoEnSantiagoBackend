@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jakarta.annotation-api-3.0.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

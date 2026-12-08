@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="commons-lang3-3.21.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/apache/commons/commons-lang3/3.21.0/commons-lang3-3.21.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

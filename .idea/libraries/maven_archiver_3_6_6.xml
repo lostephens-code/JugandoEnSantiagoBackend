@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="maven-archiver-3.6.6">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/apache/maven/maven-archiver/3.6.6/maven-archiver-3.6.6.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

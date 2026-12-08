@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="javassist-3.33.0-GA">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/javassist/javassist/3.33.0-GA/javassist-3.33.0-GA.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

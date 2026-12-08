@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jackson-dataformat-yaml-3.1.8">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/tools/jackson/dataformat/jackson-dataformat-yaml/3.1.8/jackson-dataformat-yaml-3.1.8.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

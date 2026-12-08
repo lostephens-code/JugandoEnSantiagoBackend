@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-orm-7.1.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/springframework/spring-orm/7.1.0/spring-orm-7.1.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

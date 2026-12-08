@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="zstd-jni-1.5.7-9">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/com/github/luben/zstd-jni/1.5.7-9/zstd-jni-1.5.7-9.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

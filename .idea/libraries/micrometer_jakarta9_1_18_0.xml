@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="micrometer-jakarta9-1.18.0">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/io/micrometer/micrometer-jakarta9/1.18.0/micrometer-jakarta9-1.18.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

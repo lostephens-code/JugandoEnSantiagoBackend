@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jacoco-maven-plugin-0.8.14">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/jacoco/jacoco-maven-plugin/0.8.14/jacoco-maven-plugin-0.8.14.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

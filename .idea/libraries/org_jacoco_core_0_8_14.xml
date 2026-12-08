@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="org.jacoco.core-0.8.14">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.m2/repository/org/jacoco/org.jacoco.core/0.8.14/org.jacoco.core-0.8.14.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
