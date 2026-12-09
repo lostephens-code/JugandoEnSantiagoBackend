@@ -27,7 +27,7 @@
 | Exploration Service | 8083 | Lugares QR, visitas, premios y progreso |
 | Shared Kernel | — | JWT, errores y respuestas compartidas |
 
-Cada servicio de dominio usa su propia base H2 bajo data/. Exploration llama a Identity y Learning mediante OpenFeign y Eureka.
+Cada servicio de dominio usa su propia base H2 bajo data/. El lanzador inicia H2 por TCP local en el puerto 9092 para Identity. Exploration llama a Identity y Learning mediante OpenFeign y Eureka.
 
 ## Endpoints utilizados
 
@@ -102,11 +102,17 @@ Desde la raíz del proyecto (por ejemplo, C:\JugandoEnSantiagoBackend):
     .\start-backend.cmd
     .\stop-backend.cmd
 
-El lanzador comprueba un JDK 21 completo (Java y javac) y Maven 3.9.6, empaqueta los módulos, levanta Eureka y luego los tres servicios como procesos ocultos, espera sus checks de salud y deja los logs en .runtime\logs. En Windows busca el JDK en `JAVA_HOME` y en las ubicaciones comunes de instalación; así evita usar por accidente el lanzador `javapath` de Oracle que puede aparecer antes en `PATH`. Si instalaste el JDK en una ruta no estándar, define `JAVA_HOME` con la carpeta del JDK. Maven debe estar instalado y disponible en `PATH`. Las rutas del proyecto se calculan desde la ubicación del lanzador, incluso si la carpeta tiene espacios. Maven usa el repositorio estándar de cada usuario (~/.m2/repository), no una carpeta de otro computador. La primera compilación requiere Internet para descargar dependencias. El archivo .cmd invoca PowerShell para que la directiva local de ejecución de scripts no bloquee el inicio.
+El lanzador comprueba un JDK 21 completo (Java y javac) y Maven 3.9.6, empaqueta los módulos, levanta H2 local en 9092, luego Eureka y los tres servicios como procesos ocultos, espera sus checks de salud y deja los logs en .runtime\logs. stop-backend.cmd detiene los servicios y H2 en orden inverso. En Windows busca el JDK en `JAVA_HOME` y en las ubicaciones comunes de instalación; así evita usar por accidente el lanzador `javapath` de Oracle que puede aparecer antes en `PATH`. Si instalaste el JDK en una ruta no estándar, define `JAVA_HOME` con la carpeta del JDK. Maven debe estar instalado y disponible en `PATH`. Las rutas del proyecto se calculan desde la ubicación del lanzador, incluso si la carpeta tiene espacios. Maven usa el repositorio estándar de cada usuario (~/.m2/repository), no una carpeta de otro computador. La primera compilación requiere Internet para descargar dependencias. El archivo .cmd invoca PowerShell para que la directiva local de ejecución de scripts no bloquee el inicio.
 
-Si todos los servicios ya están activos, el lanzador lo detecta y no recompila los JAR que están en uso. Para reiniciar o reconstruir, ejecuta primero stop-backend.cmd. Si un puerto aparece ocupado, identifica el PID con `netstat -ano | findstr :8761` (repite con 8081, 8082 y 8083) y libera ese proceso antes de iniciar; ejecuta `stop-backend.cmd` solo si confirmas que corresponde a este backend. El lanzador también se detiene sin recompilar si Windows impide comprobar los puertos locales.
+Si todos los servicios ya están activos, el lanzador lo detecta y no recompila los JAR que están en uso. Para reiniciar o reconstruir, ejecuta primero stop-backend.cmd. Si un puerto aparece ocupado, identifica el PID con `netstat -ano | findstr :8761` (repite con 8081, 8082, 8083 y 9092) y libera ese proceso antes de iniciar; ejecuta `stop-backend.cmd` solo si confirmas que corresponde a este backend. El lanzador también se detiene sin recompilar si Windows impide comprobar los puertos locales.
 
-También puedes abrir cuatro terminales y correr un comando en cada una, en este orden:
+Para iniciar manualmente en terminales separadas, abre primero una terminal para H2, antes de arrancar Identity:
+
+    $h2Dir = Get-ChildItem "$env:USERPROFILE\.m2\repository\com\h2database\h2" -Directory | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
+    $h2Jar = Join-Path $h2Dir.FullName "h2-$($h2Dir.Name).jar"
+    java -cp $h2Jar org.h2.tools.Server -tcp -tcpPort 9092 -baseDir .\data -ifNotExists
+
+Luego, en otras terminales, ejecuta en este orden: 
 
     mvn -s .\maven-settings.xml -pl eureka-server spring-boot:run
     mvn -s .\maven-settings.xml -pl identity-service spring-boot:run
