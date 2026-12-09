@@ -1,1 +1,0 @@
-arreglar mapa GPS, hacer que los códigos QR funcionen
